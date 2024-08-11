@@ -217,7 +217,7 @@ Now use the `git merge` command to bring in the changes from the "add-info-readm
 It is good practice to always append the `--no-ff` flag to `git merge` to create a dedicated merge commit. In this way one can later identify changes in the code that are a result from a merge.
 
 ```shell
-$ git merge implement-add-odd-numbers --no-ff 
+$ git merge add-info-readme --no-ff 
 ```
 
 In your editor, the commit message will already be present, you can leave it as is or add more detailed information. Save and close the editor.
