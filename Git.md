@@ -95,7 +95,7 @@ A commit is a snapshot that git makes of your project, you should use this at me
 
 ### Ignoring files
 
-There is still a file in the repository that is currently not being tracked. This is `src/README.md`. 
+There is still a file in the repository that is currently not being tracked. This is `src/index.md`. 
 
 We do not want to keep tract of that files as it not related to our project.
 
@@ -104,7 +104,7 @@ To tell git to ignore these files we will add them to a blank file entitled `.gi
 Open your editor and open a new file (`File > New file`) and type:
 
 ```shell
-src/README.md
+src/index.md
 ```
 
 Save that file as `.gitignore` and then run:
@@ -118,7 +118,6 @@ We see now that `git` is ignoring the file but is aware of the `.gitignore` file
 ### Tracking changes to files
 
 Let's assume that we want to add some information to our `README` file.
-
 
 1. Save your file and confirm that git detects the change in one file.
 
@@ -150,7 +149,7 @@ $ git commit
 With the following commit message:
 
 ```
-Change add two numbers function to add two even numbers
+...
 ```
 
 Finally, we can check the status: 
@@ -169,8 +168,7 @@ $ git log
 
 This displays the full log of the project.
 
-
-We see that there are 3 commits there, each with a seemingly random set of numbers and characters. This set of characters is called a "hash".
+We see that there are <> commits there, each with a seemingly random set of numbers and characters. This set of characters is called a "hash".
 
 The first commit with title `adds addition script` has hash: aab73629642568b9be5ca5faa5e091ea9a629d67.
 
@@ -197,7 +195,7 @@ $ git branch
 This shows:
 
 ```
-* master
+* main
 ```
 
 So currently there is only one branch called master.
@@ -205,7 +203,7 @@ So currently there is only one branch called master.
 
 ###  Merging locally
 The `git merge` command integrates changes from a branch into the currently checked out branch. Before merging, make sure to have checked out 
-the target branch. In our example we merge changes from the "implement-add-odd-numbers" branch into the "master" branch.
+the target branch. In our example we merge changes from the "add-info-readme" branch into the "master" branch.
 
 Before merging, always make sure you are on the *target* branch:
 
@@ -215,7 +213,7 @@ $ git checkout master
 Switched to branch 'master'
 ```
 
-Now use the `git merge` command to bring in the changes from the "implement-add-odd-numbers" branch.
+Now use the `git merge` command to bring in the changes from the "add-info-readme" branch.
 It is good practice to always append the `--no-ff` flag to `git merge` to create a dedicated merge commit. In this way one can later identify changes in the code that are a result from a merge.
 
 ```shell
@@ -223,17 +221,6 @@ $ git merge implement-add-odd-numbers --no-ff
 ```
 
 In your editor, the commit message will already be present, you can leave it as is or add more detailed information. Save and close the editor.
-
-## Exercise:
-1. Confirm that the changes from the branch `implement-add-odd-numbers` are properly merged into the master branch.
-
-## Solutions:
-1.
-```
-$ git log
-```
-
-Pro tip: To visualize the tree structure of branches and commits, use the following `git log` command:
 
 ```shell
 $ git log --pretty=oneline --graph --abbrev-commit
