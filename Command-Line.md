@@ -9,7 +9,7 @@ We recommend the following:
 
 Let us first let's find out the name of your computer by running:
 
-```
+```shell
 $ whoami
 ```
 
@@ -17,7 +17,9 @@ $ whoami
 
 Now let's find out which directory (folder) we are currently in:
 
+```shell
 $ pwd
+```
 This stands for "present working directory"
 
 Type the command in and press enter. It should list where you are currently located in your command line interface.
