@@ -31,7 +31,6 @@ To view the contents of the current directory:
 ```shell
 $ ls
 ```
-
 This stands for "list".
 
 Type the command in and press enter. You should see a list of the various files and directory in your current directory. Open your current directory in a graphical user interface and compare.
@@ -82,13 +81,19 @@ It will now look something like:
      |--- euroscipy2024
 ```
 
-As an exercise move into the directory we just created:
+Move into the directory we just created:
 
 ```shell
 $ cd euroscipy2024
 ```
 
-If you now wanted to go back to your desktop:
+Let's create one further directory `src`. You can navigate in the new folder with:
+
+```shell
+$ cd src
+```
+
+If you now wanted to go back to the parent directory:
 
 ```shell
 $ cd ..
@@ -99,7 +104,7 @@ Where `..` is short hand for a previous directory.
 
 ### Creating a file
 
-To create a directory:
+To create a file:
 
 ```shell
 $ touch <file_name>
@@ -108,7 +113,7 @@ $ touch <file_name>
 Experiment with creating a file named `README.md` in the directory `euroscipy2024`.
 
 ```shell
-$ touch addition.py
+$ touch README.md
 ```
 
 If you type `ls` you will see that the file has been created.
