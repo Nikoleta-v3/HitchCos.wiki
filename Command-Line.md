@@ -1,4 +1,11 @@
-# Finding your computer's name.
+An introduction to command line. Firstly, you need to identify and open your command line interface.
+
+We recommend the following:
+
+- Windows: we will choose to use Git bash (which was installed on your machine when you installed Git).
+- nix (another way to describe Mac OS and/or Linux machines): we will use the system terminal.
+
+### Finding your computer's name.
 
 Let us first let's find out the name of your computer by running:
 
@@ -6,7 +13,7 @@ Let us first let's find out the name of your computer by running:
 $ whoami
 ```
 
-Finding your current location
+### Finding your current location
 
 Now let's find out which directory (folder) we are currently in:
 
