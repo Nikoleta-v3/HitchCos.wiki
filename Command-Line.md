@@ -20,7 +20,7 @@ Now let's find out which directory (folder) we are currently in:
 ```shell
 $ pwd
 ```
-This stands for "present working directory"
+This stands for "present working directory".
 
 Type the command in and press enter. It should list where you are currently located in your command line interface.
 
@@ -138,6 +138,12 @@ To move a file:
 
 ```shell
 $ mv <file> <new_file_directory_and_name>
+```
+
+Having two `README.md` files could cause some confusion. So let's rename the copy we created by using the `mv` command.
+
+```shell
+$ mv src/README.md src/index.md
 ```
 
 Note that if you want to rename a file you can do this by passing the new name in the same directory.
