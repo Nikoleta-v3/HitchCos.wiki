@@ -126,6 +126,12 @@ To copy a file:
 $ cp <file> <new_file_directory_and_name>
 ```
 
+Let's copy `README.md` to `src`:
+
+```shell
+$ cp README.md src
+```
+
 ### Moving/renaming files
 
 To move a file:
