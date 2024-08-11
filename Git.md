@@ -1,61 +1,4 @@
-# Introduction to Version Control with GIT
-
-## Introduction
-
-**Version control** is a system which:
-
-- records all files that make up a project (down to the line) over time
-- tracks their development
-- provides the ability to recall previous versions of files.
-- facilitates collaborative editing of files by different parties. 
-
-This type of system is essential for ensuring reproducibility of scientific research
-
-Why should I care about version control? Probably most of us have at some point in their career (some earlier, some later) come across as situation where they had to write document that evolved over time.It starts out simple, than more and more content comes in, often content needs to be reorganized, certain parts will be deleted or moved to other places. Changes introduced are reverted and changed in a different way etc. More often than not one wishes to travel back in time to an earlier stage in the history of the project. 
-
-There are a number of popular tools for version control, the particular tool we will use is **git**.
-
-A "poor man's version control" system is shown in this directory listing:
-
-```shell
-ls ~/poor_VC
-
-paper_final.tex         paper_v2_richard.tex
-paper_really_final.tex  paper_v2.tex
-paper.tex               paper_v3_with_richards_comments.tex
-paper_v1.tex
-```
-
-GIT does away with different file names for different versions. You will always see the same filename in your projects directory. Git will save snapshots of all (tracked) files on request and you will be able to navigate back an forth through the history that any tracked file went through. Moreover, you *branch* off
-to test a new idea, switch back to the original branch (called the *master*) and merge branches that you or a collaborator created. One such git workflow is depicted below:
-
-![image.png](https://git-scm.com/book/en/v2/images/basic-merging-2.png)
-
-Source: https://git-scm.com/book/en/v2
-
-In this example, the developer started to work on a file and created three snapshots (*commits* in git-speak): C0, C1, C2. She then wants to try out a new, highly experimental feature that she is not sure if it will break the code. So she creates a new branch (iss53) and commits C3 to it.
-Then, she reckognizes that something must be changed in the main line of development, so she switches back to the master branch and commits C4.
-Again back to the feature branch *iss53* and commit C5. At this point, she wants to integrate the new feature from branch *iss53* into the *master* branch. The merge
-point becomes a new *commit*, C6. And so forth. At no point did she have to rename or backup her files, everything is handled by git.
-
-The git version control system can be thought of as a iterative workflow where paper documents move between various places:
-
-![git cycle](https://git-scm.com/book/en/v2/images/lifecycle.png)
-
-- The modified state: The document is on our desk before us and we edit (write) it.
-- Staged: When our task on the document is done or we have to work on sth else, we put the file into a shelf that has a label "Keep" on it. It can be thought of as a stash of documents that we need to keep within reach but are not actively working on it. From that stash, we can easily pull the document back to our desk and continue working on it.
-- Committed: At some point, we would like to take a snapshot of the document, so we can re-open precisely the current state at a later point in time. In a paper world, we would take the stash of documents to the copy machine, make a copy from each document and put the copy into a file cabinet, tagged with a date, our name, and a remark telling us what the change of this copy with respect to the previous copy is. The original document is now in a "unmodified" state (with respect to the last backup copy). 
-
-We then take the document back to our desk and continue working on it: It is then again in the "modified state".
-
-![track.png](attachment:45115b50-2b53-4463-a3d5-41d7e6ae80bc.png)
-
-
-```python
-
-```
-
-# Setting up git
+### Setting up git
 
 Initially we need to set up git. 
 
@@ -80,90 +23,11 @@ $ git config --global core.editor "nano"
 
 We are going to use Nano later in order to write a commit message.
 
+### Initialising a git repository
 
-## Exercise:
-1. Configure your `git` installation as shown above. Set your name, email, and preferred editor.
-1. Lookup the documentation for the `git config`. Find out how to list the current global git configuration.
-1. List the current global git configuration and confirm that your user name, email and preferred editor are setup correctly.
-```
+In order to demonstrate how version control with git works we are going to use the `euroscipy2024` folder we created before.
 
-## Solutions:
-1. Configure git
-```shell
-$ git config --global user.name "First Last"
-$ git config --global user.email "last@evolbio.mpg.de"
-```
-
-1. `git-config` documentation
-```shell
-$ git config -h
-```
-prints the usage instructions to the terminal:
-```
-    usage: git config [<options>]
-
-    Config file location
-        --global              use global config file
-        --system              use system config file
-        --local               use repository config file
-        --worktree            use per-worktree config file
-        -f, --file <file>     use given config file
-        --blob <blob-id>      read config from given blob object
-
-    Action
-        --get                 get value: name [value-regex]
-        --get-all             get all values: key [value-regex]
-        --get-regexp          get values for regexp: name-regex [value-regex]
-        --get-urlmatch        get value specific for the URL: section[.var] URL
-        --replace-all         replace all matching variables: name value [value_regex]
-        --add                 add a new variable: name value
-        --unset               remove a variable: name [value-regex]
-        --unset-all           remove all matches: name [value-regex]
-        --rename-section      rename section: old-name new-name
-        --remove-section      remove a section: name
-        -l, --list            list all
-        -e, --edit            open an editor
-        --get-color           find the color configured: slot [default]
-        --get-colorbool       find the color setting: slot [stdout-is-tty]
-
-    Type
-        -t, --type <>         value is given this type
-        --bool                value is "true" or "false"
-        --int                 value is decimal number
-        --bool-or-int         value is --bool or --int
-        --path                value is a path (file or directory name)
-        --expiry-date         value is an expiry date
-
-    Other
-        -z, --null            terminate values with NUL byte
-        --name-only           show variable names only
-        --includes            respect include directives on lookup
-        --show-origin         show origin of config (file, standard input, blob, command line)
-        --default <value>     with --get, use default value when missing entry
-```
-
-1. List the git configuration
-```shell
-$ git config --global --list
-user.name=Carsten Fortmann-Grote
-user.email=grotec@evolbio.mpg.de
-filter.lfs.clean=git-lfs clean -- %f
-filter.lfs.smudge=git-lfs smudge -- %f
-filter.lfs.process=git-lfs filter-process
-filter.lfs.required=true
-diff.tool=vimdiff
-core.editor=vim
-```
-
-
-
-
-
-# Initialising a git repository
-
-In order to demonstrate how version control with git works we are going to use the `rsd-workshop` folder we created before.
-
-We need tell git to start keeping an eye on this repository (folder/project). While in the `rsd-workshop` directory type:
+We need tell git to start keeping an eye on this repository (folder/project). While in the `euroscipy2024` directory type:
 
 ```shell
 $ git init
@@ -171,10 +35,7 @@ $ git init
 
 You should then see a message saying that you have successfully initialized a git repository.
 
-## Exercise
-1. Change into your directory `rsd-workshop` and initialize it as a git repository.
-
-# Staging and committing changes
+### Staging and committing changes
 
 To see the status of the repository we just initialized type:
  
@@ -182,26 +43,15 @@ To see the status of the repository we just initialized type:
 $ git status
 ```
 
-We should see something like:
+There are various pieces of useful information here, first of all that `README.md` is currently not a tracked file.
 
-![](../img/git_status.png)
-
-There are various pieces of useful information here, first of all that `addition.py`, `if-statement.py` and `while-loops.py` are not currently tracked files.
-
-We are now going to track the `addition.py` file:
+We are now going to track the file:
 
 ```shell
-$ git add addition.py
+$ git README.md
 ```
 
-If we run git status again we see:
-
-![](../img/git_status_after_add.png)
-
-We have propagated our file from the "Untracked" to the "Staged" status.  
-![image.png](../img/staged.png)
-
-So the `addition.py` file is now ready to be "committed".
+Run `git status again`. We see that `README.md` file is now ready to be "committed".
 
 ```shell
 $ git commit
@@ -211,26 +61,22 @@ When doing this, a text editor should open up prompting you to write what is cal
 
 For the purposes of using git Nano is more than a sufficient editor, all you need to know how to do is:
 
+```
 - Write in Nano: just type;
 - Save in Nano: Ctrl + O;
 - Quit Nano: Ctrl + X.
+```
 
 
 Type the following as the first commit message:
 
 ```shell
-Add addition script
-
-Addition script contains a function which adds two numbers.
+Add README file
 ```
 
 save and exit.
 
 git should confirm that you have successfully made your first commit.
-
-
-![](../img/git_commit.png)
-
 
 **Note** A commit message is made up of 2 main components:
 
@@ -245,14 +91,7 @@ git should confirm that you have successfully made your first commit.
 
 A commit is a snapshot that git makes of your project, you should use this at meaningful steps of the progress of a project.
 
-Now, our file is in the "Unmodified" state, because it is identical to the _copy_ that we filed away to our "file cabinet" (the location where git stores the snapshots).
-
-![image.png](../img/unmodified.png)
-
-## Exercise:
-1. Add and commit the file `addition.py` to git. Write a short but telling commit message.
-
-# Ignoring files
+### Ignoring files
 
 There are still two files in the repository that are currently not being tracted. These are `if-statements.py` and `while-loops.py`. 
 
@@ -275,20 +114,7 @@ $ git status
 
 We see now that `git` is ignoring those 2 files but is aware of the `.gitignore` file.
 
-## Exercise:
-1. Add and commit the file `.gitignore` to git. Give a good commit message.
-1. Confirm that you have a clean working directory.
-
-## Solution:
-```shell
-$ git add .gitignore
-$ git commit
-$ git status
-```
-
-Now if we run `git status`, we see a message saying that everything in our repository is tracked and up to date.
-
-# Tracking changes to files
+### Tracking changes to files
 
 
 Let's assume that we want to refactor (a fancy way of saying "change") the function `add_two_numbers` to `add_two_even_numbers` such that the function adds two even numbers but prints a warning if not both numbers are even.
