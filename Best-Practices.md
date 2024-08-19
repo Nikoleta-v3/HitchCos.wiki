@@ -76,7 +76,7 @@ Now, consider the function `euclidean_distance`. How can we be sure that it is c
 
 We know that the Euclidean distance between the two vectors
 
-![image](https://github.com/user-attachments/assets/608cf74b-132e-49f9-9b27-6f8e4879b9d6).
+![image](https://github.com/user-attachments/assets/608cf74b-132e-49f9-9b27-6f8e4879b9d6)
 
 
 ```python
