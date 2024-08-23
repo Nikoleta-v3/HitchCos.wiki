@@ -1,0 +1,4 @@
+- Editor
+- Python
+- Github Account
+- Git and if you are on windows then git bash
