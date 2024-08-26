@@ -12,6 +12,8 @@ In this workshop we will use GitHub. You can create an account by navigating to
 GitHub: http://github.com. If you are in education, you can apply for a specific
 education account here: https://education.github.com.
 
+Once you have created a GitHub account you should set up an `ssh` key: https://github.com/Nikoleta-v3/HitchCos/wiki/ssh-key. 
+
 # Git
 
 Git is the version control software used in the workshop.
